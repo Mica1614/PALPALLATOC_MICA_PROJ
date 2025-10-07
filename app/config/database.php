@@ -57,16 +57,21 @@ defined('PREVENT_DIRECT_ACCESS') OR exit('No direct script access allowed');
 |   Example: $database['another_example'] = array('key' => 'value')
 */
 
+
+
+$active_group = 'main';
+$query_builder = TRUE;
+
 $database['main'] = array(
-    'driver'    => 'mysql',
-    'hostname'  => 'sql12.freesqldatabase.com',
-    'port'      => '3306',
-    'username'  => 'sql12801677',
-    'password'  => ' Wvs1mVP4tH',
-    'database'  => 'sql12801677',   // ✅ Make sure this matches your DB name
-    'charset'   => 'utf8',
-    'dbprefix'  => '',
-    'path'      => ''
+    'driver'   => 'mysqli',
+    'hostname' => getenv('DB_HOST') ?: 'sql12.freesqldatabase.com',
+    'port'     => getenv('DB_PORT') ?: '3306',
+    'username' => getenv('DB_USER') ?: 'sql12801677',
+    'password' => getenv('DB_PASS') ?: 'wlsmVPt4H',
+    'database' => getenv('DB_NAME') ?: 'sql12801677',
+    'charset'  => 'utf8',
+    'dbprefix' => '',
+    'path'     => ''
 );
 
 ?>
